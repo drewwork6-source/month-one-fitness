@@ -7,6 +7,7 @@ An interactive four week training plan that runs entirely in the browser. Pick a
 ## What it does
 
 - **Character select.** It opens on two choices, Man and Woman. Hover over one and the whole screen fills with that track's roster, 28 heroes or 28 animals, each in its own colour, while the other side falls away.
+- **Cel animation artwork.** The front page is drawn the way animation line art is: heavy ink outlines, one flat colour, one hard highlight, radial action lines and a screentone wash. The animals are chibi faces with big eyes, built from ten archetypes, and the heroes are inked emblems. All of it is generated SVG, no image files.
 - **Two tracks.** The women's track gives each of the 28 days a cute animal and a colour. The men's track gives each day a Marvel character and a colour. The theme colour takes over the whole interface while you are on that day.
 - **Five goals.** Tone and define, build muscle, crazy six pack, pure strength, lean athlete. Each one is a genuinely different split, not the same week with a different title.
 - **Different programming per track.** The women's programmes carry more glute, hamstring and upper back volume. The men's carry more chest, back, shoulder and arm volume. That split is about what people on each track usually ask for, nothing more, and either programme works for anybody.

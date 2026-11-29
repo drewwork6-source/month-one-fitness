@@ -1,6 +1,6 @@
 /* app.js — state, screens, and wiring */
 (function () {
-  const { ANIMALS, HEROES, emblemSVG } = window.THEMES;
+  const { ANIMALS, HEROES, emblemSVG, critterSVG } = window.THEMES;
   const { GOALS, buildPlan } = window.PLAN;
   const { FigureDemo } = window.SPFigure;
   const KEY = 'fit28.v1';
@@ -19,9 +19,8 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   const themeFor = (i) => state.sex === 'female' ? ANIMALS[i] : HEROES[i];
-  const badgeFor = (i, color) => state.sex === 'female'
-    ? '<span class="badge">' + ANIMALS[i].e + '</span>'
-    : '<span class="badge">' + emblemSVG(i, color) + '</span>';
+  const badgeFor = (i, color) => '<span class="badge">' +
+    (state.sex === 'female' ? critterSVG(ANIMALS[i].k, color) : emblemSVG(i, color)) + '</span>';
 
   function killDemos() { demos.forEach(d => d.destroy()); demos = []; }
   function setAccent(c) { document.documentElement.style.setProperty('--accent', c); }
@@ -34,11 +33,12 @@
     app.innerHTML = '';
 
     const tiles = (list, hero) => list.map((t, i) =>
-      '<div class="tile" style="--tc:' + t.c + ';--i:' + i + '">' +
-        '<span class="ic">' + (hero ? emblemSVG(i, t.c) : t.e) + '</span>' +
+      '<div class="tile" style="--tc:' + t.c + ';--i:' + i + ';--r:' + ((i % 3) - 1) * 1.1 + 'deg">' +
+        '<span class="ic">' + (hero ? emblemSVG(i, t.c) : critterSVG(t.k, t.c)) + '</span>' +
         '<span class="nm">' + t.n + '</span></div>').join('');
 
     const ch = h(`<div class="chooser" id="chooser">
+      <div class="lines"></div>
       <div class="lede">Choose your character</div>
       <div class="showcase" id="scHero">${tiles(HEROES, true)}</div>
       <div class="showcase" id="scAnimal">${tiles(ANIMALS, false)}</div>
@@ -256,7 +256,7 @@
           <div>
             <div class="eyebrow">Day ${i + 1} · Week ${day.week} · ${th.w}</div>
             <h2>${day.rest ? 'Rest day' : day.name}</h2>
-            <div class="sub">${state.sex === 'female' ? th.e : emblemSVG(i, '#ffffff')} <span>${th.n}</span>
+            <div class="sub">${state.sex === 'female' ? critterSVG(th.k, '#ffffff') : emblemSVG(i, '#ffffff')} <span>${th.n}</span>
               ${day.rest ? '' : '<span>·</span><span>' + day.items.length + ' movements</span>'}</div>
           </div>
         </div>
