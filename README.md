@@ -52,10 +52,6 @@ python3 -m http.server 8791
 
 Then open http://127.0.0.1:8791.
 
-## A note on the themes
-
-Marvel character names belong to Marvel. They are used here only as labels on the days of a personal training plan, with original artwork. There are no logos, no likenesses and nothing copied.
-
 ## A note on the training
 
 This is a template, not medical advice. If you have an injury, a condition, or you are new to lifting, get eyes on your technique from somebody qualified before you load anything heavy.

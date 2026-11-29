@@ -163,7 +163,6 @@
       </div>
       <div class="foot">
         Built as a training template, not medical advice. If you have an injury or a condition, clear it with someone qualified first.
-        Marvel character names are the property of Marvel. They are used here only as day labels on a personal project, with original artwork.
       </div>
     </div>`));
 
