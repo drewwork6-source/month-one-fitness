@@ -364,3 +364,15 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
   padding: 5px 11px; border-radius: 999px;
 }
 .relink:hover { filter: brightness(1.1); }
+
+/* the way back to the front page, and the way back out of it */
+.brand { cursor: pointer; padding: 4px 6px; margin-left: -6px; border-radius: 10px; }
+.brand:hover { background: var(--surface-2); }
+.resume {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 6;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: #14181B; background: #fff; border: 2.5px solid #14181B; box-shadow: 3px 3px 0 #14181B;
+  padding: 11px 22px; border-radius: 999px;
+}
+.resume:hover { filter: brightness(.94); }
+.resume:active { transform: translateX(-50%) translate(3px, 3px); box-shadow: 0 0 0 #14181B; }

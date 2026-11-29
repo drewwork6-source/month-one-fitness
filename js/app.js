@@ -12,11 +12,31 @@
   let demos = [];
   let tab = 'plan';
 
+  function blank() { return { sex: null, goal: null, equipment: 'gym', progress: {}, started: null }; }
   function load() {
-    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.sex) return s; } catch (e) {}
-    return { sex: null, goal: null, equipment: 'gym', done: {}, logs: {}, started: null };
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.sex) {
+        s.progress = s.progress || {};
+        /* anything saved before progress was split by programme comes across */
+        if (s.done || s.logs) {
+          s.progress[s.sex + '|' + s.goal] = { done: s.done || {}, logs: s.logs || {} };
+          delete s.done; delete s.logs;
+        }
+        return s;
+      }
+    } catch (e) {}
+    return blank();
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* the ticked days and logged weights for whichever programme you are on */
+  function P() {
+    const k = state.sex + '|' + state.goal;
+    state.progress = state.progress || {};
+    if (!state.progress[k]) state.progress[k] = { done: {}, logs: {} };
+    return state.progress[k];
+  }
 
   const themeFor = (i) => state.sex === 'female' ? ANIMALS[i] : HEROES[i];
   const badgeFor = (i, color) => '<span class="badge">' +
@@ -42,6 +62,7 @@
       <div class="lede">Choose your character</div>
       <div class="showcase" id="scHero">${tiles(HEROES, true)}</div>
       <div class="showcase" id="scAnimal">${tiles(ANIMALS, false)}</div>
+      ${state.goal ? '<button class="resume" id="resume">Back to my month ></button>' : ''}
       <div class="panes">
         <button class="pane male" data-sex="male">
           <span class="big">MAN</span>
@@ -72,6 +93,11 @@
       cycle = setInterval(() => { k = (k + 1) % list.length; ch.style.setProperty('--glow', list[k].c); }, 420);
     };
 
+    if ($('#resume')) $('#resume').onclick = (ev) => {
+      ev.stopPropagation();
+      clearInterval(cycle);
+      renderShell(); renderPlan();
+    };
     ch.querySelectorAll('.pane').forEach(p => {
       p.addEventListener('mouseenter', () => show(p.dataset.sex));
       p.addEventListener('focus', () => show(p.dataset.sex));
@@ -156,19 +182,23 @@
     const top = $('#shellTop');
     top.hidden = false;
     top.innerHTML = `<div class="wrap top-in">
-      <div class="brand"><span class="mark">28</span><span>Month One</span></div>
+      <button class="brand" id="homeBrand" title="Back to the front page"><span class="mark">28</span><span>Month One</span></button>
       <span class="chip">${state.sex === 'female' ? "Women's" : "Men's"} · ${goal.name}${state.equipment === 'home' ? ' · Home' : ''}</span>
       <div class="spacer"></div>
       <div class="tabs">
         <button data-tab="plan" aria-selected="${tab === 'plan'}">Plan</button>
         <button data-tab="lib" aria-selected="${tab === 'lib'}">Moves</button>
       </div>
+      <button class="icon-btn" id="homeBtn" title="Front page, nothing is lost">⌂</button>
       <button class="icon-btn" id="themeBtn" title="Light or dark">◐</button>
-      <button class="icon-btn" id="resetBtn" title="Start over">↺</button>
+      <button class="icon-btn" id="resetBtn" title="Wipe everything and start over">↺</button>
     </div>`;
     top.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
       tab = b.dataset.tab; renderShell(); tab === 'plan' ? renderPlan() : renderLibrary();
     });
+    const goHome = () => renderChoose();
+    $('#homeBtn').onclick = goHome;
+    $('#homeBrand').onclick = goHome;
     $('#themeBtn').onclick = () => {
       const cur = document.documentElement.getAttribute('data-theme');
       const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -176,8 +206,8 @@
       try { localStorage.setItem('fit28.theme', dark ? 'light' : 'dark'); } catch (e) {}
     };
     $('#resetBtn').onclick = () => {
-      if (!confirm('Start over? Your ticked days and logged weights will be cleared.')) return;
-      state = { sex: null, goal: null, equipment: 'gym', done: {}, logs: {}, started: null };
+      if (!confirm('Wipe everything? Every ticked day and logged weight goes, for all programmes.')) return;
+      state = blank();
       save(); renderChoose();
     };
   }
@@ -187,7 +217,7 @@
     killDemos();
     const goal = GOALS.find(g => g.id === state.goal);
     const plan = buildPlan(state.sex, state.goal, state.equipment);
-    const doneCount = Object.keys(state.done).filter(k => state.done[k]).length;
+    const doneCount = Object.keys(P().done).filter(k => P().done[k]).length;
     const trainDays = plan.days.filter(d => !d.rest).length;
     const pct = Math.round((doneCount / trainDays) * 100) || 0;
     setAccent(state.sex === 'female' ? '#E0632F' : '#2B5BA8');
@@ -226,7 +256,7 @@
         const i = w * 7 + d;
         const day = plan.days[i];
         const th = themeFor(i);
-        const card = h(`<button class="day ${day.rest ? 'rest' : ''} ${state.done[i] ? 'done' : ''}" style="--dc:${th.c}">
+        const card = h(`<button class="day ${day.rest ? 'rest' : ''} ${P().done[i] ? 'done' : ''}" style="--dc:${th.c}">
           <span class="n">DAY ${i + 1}</span>
           ${badgeFor(i, th.c)}
           <span class="theme">${th.n}</span>
@@ -247,7 +277,7 @@
     const day = plan.days[i];
     const th = themeFor(i);
     setAccent(th.c);
-    const logs = state.logs[i] || {};
+    const logs = P().logs[i] || {};
 
     const sheet = h(`<div class="sheet">
       <div class="sheet-top">
@@ -264,7 +294,7 @@
       <div class="wrap">
         ${day.rest ? '<div class="note-card" style="margin-top:22px"><b>Nothing scheduled.</b> ' + day.note + '</div>' : '<div class="moves" id="moves"></div>'}
         <div class="done-bar">
-          ${day.rest ? '' : '<button class="btn-done" id="markDone">' + (state.done[i] ? '✓ Session logged' : 'Mark this session done') + '</button>'}
+          ${day.rest ? '' : '<button class="btn-done" id="markDone">' + (P().done[i] ? '✓ Session logged' : 'Mark this session done') + '</button>'}
           <button class="btn-ghost" id="closeDay">Back to the month</button>
         </div>
       </div>
@@ -306,16 +336,16 @@
         box.appendChild(card);
         demos.push(new FigureDemo($('.fig-box', card), ex));
         $('input', card).addEventListener('change', (e) => {
-          state.logs[i] = state.logs[i] || {};
-          state.logs[i][it.id] = e.target.value;
+          P().logs[i] = P().logs[i] || {};
+          P().logs[i][it.id] = e.target.value;
           save();
         });
       });
 
       $('#markDone', sheet).onclick = (e) => {
-        state.done[i] = !state.done[i];
+        P().done[i] = !P().done[i];
         save();
-        e.target.textContent = state.done[i] ? '✓ Session logged' : 'Mark this session done';
+        e.target.textContent = P().done[i] ? '✓ Session logged' : 'Mark this session done';
       };
     }
     sheet.scrollTop = 0;
