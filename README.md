@@ -48,6 +48,10 @@ Poses can be written from the side or, with `view: 'front'`, head on, which is t
 
 No build step, no dependencies, no framework. Open `index.html` and it runs.
 
+## On a phone
+
+Built for it, and checked at 375px and 320px with no horizontal scroll anywhere. The character select stacks, and because a phone has no hover, each half simply shows its own roster rather than waiting for a hover that never comes. The month runs two days across, the day view puts the animation above the sets and reps, and the move library is one card wide.
+
 ## Running it locally
 
 ```bash
