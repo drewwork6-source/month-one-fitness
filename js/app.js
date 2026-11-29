@@ -62,7 +62,8 @@
       <div class="lede">Choose your character</div>
       <div class="showcase" id="scHero">${tiles(HEROES, true)}</div>
       <div class="showcase" id="scAnimal">${tiles(ANIMALS, false)}</div>
-      ${state.goal ? '<button class="resume" id="resume">Back to my month ></button>' : ''}
+      ${state.goal ? '<button class="resume" id="resume">Back to my month &middot; ' +
+        (GOALS.find(g => g.id === state.goal) || {}).name + ' &rsaquo;</button>' : ''}
       <div class="panes">
         <button class="pane male" data-sex="male">
           <span class="big">MAN</span>
@@ -393,7 +394,7 @@
 
   /* ---------------- boot ---------------- */
   try { const t = localStorage.getItem('fit28.theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-  if (state.sex && state.goal) { renderShell(); renderPlan(); }
-  else if (state.sex) { renderSetup(); }
-  else { renderChoose(); }
+  /* every visit opens on the character select. the month you are running is
+     one click away on the button at the bottom. */
+  renderChoose();
 })();
