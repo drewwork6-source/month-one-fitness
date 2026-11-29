@@ -26,45 +26,96 @@
   function killDemos() { demos.forEach(d => d.destroy()); demos = []; }
   function setAccent(c) { document.documentElement.style.setProperty('--accent', c); }
 
+  /* ---------------- character select ---------------- */
+  function renderChoose() {
+    killDemos();
+    $('#shellTop').hidden = true;
+    const app = $('#app');
+    app.innerHTML = '';
+
+    const tiles = (list, hero) => list.map((t, i) =>
+      '<div class="tile" style="--tc:' + t.c + ';--i:' + i + '">' +
+        '<span class="ic">' + (hero ? emblemSVG(i, t.c) : t.e) + '</span>' +
+        '<span class="nm">' + t.n + '</span></div>').join('');
+
+    const ch = h(`<div class="chooser" id="chooser">
+      <div class="lede">Choose your character</div>
+      <div class="showcase" id="scHero">${tiles(HEROES, true)}</div>
+      <div class="showcase" id="scAnimal">${tiles(ANIMALS, false)}</div>
+      <div class="panes">
+        <button class="pane male" data-sex="male">
+          <span class="big">MAN</span>
+          <span class="say">Twenty eight heroes, twenty eight colours. One for every day of the month.</span>
+          <span class="go">Start here</span>
+        </button>
+        <button class="pane female" data-sex="female">
+          <span class="big">WOMAN</span>
+          <span class="say">Twenty eight animals, twenty eight colours. One for every day of the month.</span>
+          <span class="go">Start here</span>
+        </button>
+      </div>
+    </div>`);
+    app.appendChild(ch);
+
+    let cycle = null;
+    const show = (sex) => {
+      if (ch.dataset.show === sex) return;
+      ch.dataset.show = sex || '';
+      $('#scHero').classList.toggle('on', sex === 'male');
+      $('#scAnimal').classList.toggle('on', sex === 'female');
+      clearInterval(cycle); cycle = null;
+      if (!sex) { ch.style.removeProperty('--glow'); return; }
+      /* the big word wears the colours of the set you are hovering */
+      const list = sex === 'male' ? HEROES : ANIMALS;
+      let k = 0;
+      ch.style.setProperty('--glow', list[0].c);
+      cycle = setInterval(() => { k = (k + 1) % list.length; ch.style.setProperty('--glow', list[k].c); }, 420);
+    };
+
+    ch.querySelectorAll('.pane').forEach(p => {
+      p.addEventListener('mouseenter', () => show(p.dataset.sex));
+      p.addEventListener('focus', () => show(p.dataset.sex));
+      p.addEventListener('click', () => {
+        clearInterval(cycle);
+        state.sex = p.dataset.sex;
+        save();
+        renderSetup();
+      });
+    });
+    ch.addEventListener('mouseleave', () => show(null));
+    /* touch screens have no hover, so show the set that is being tapped */
+    ch.querySelectorAll('.pane').forEach(p =>
+      p.addEventListener('touchstart', () => show(p.dataset.sex), { passive: true }));
+  }
+
   /* ---------------- setup screen ---------------- */
   function renderSetup() {
     killDemos();
-    setAccent('#2E7652');
+    setAccent(state.sex === 'female' ? '#E0632F' : '#2B5BA8');
     const swatches = (list) => list.slice(0, 7).map(t => '<i style="background:' + t.c + '"></i>').join('');
     const app = $('#app');
     app.innerHTML = '';
     app.append(h(`
       <div class="wrap">
         <div class="hero">
-          <h1>Twenty eight days,<br>twenty eight themes.</h1>
-          <p>Pick a track and a goal and you get a full month of training. Every day has its own colour, its own character, and every single exercise animates so you can see the rep before you do it.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-h"><span class="num">1</span><h3>Choose your track</h3><span class="hint">this sets the theme and the programme</span></div>
-          <div class="opts" id="sexOpts">
-            <button class="opt" data-sex="female">
-              <div class="t">Women's track 🐨</div>
-              <div class="d">A different cute animal every day, each with its own colour. Training leans into glutes, hamstrings and upper back.</div>
-              <div class="mini">${swatches(ANIMALS)}</div>
-            </button>
-            <button class="opt" data-sex="male">
-              <div class="t">Men's track 🛡️</div>
-              <div class="d">A different Marvel character every day, each with its own colour. Training leans into chest, back, shoulders and arms.</div>
-              <div class="mini">${swatches(HEROES)}</div>
-            </button>
+          <div class="picked">
+            <span class="swatches">${swatches(state.sex === 'female' ? ANIMALS : HEROES)}</span>
+            <span>${state.sex === 'female' ? '28 animals, one a day' : '28 heroes, one a day'}</span>
+            <button class="relink" id="changeSex">change</button>
           </div>
+          <h1>${state.sex === 'female' ? 'Good pick.' : 'Good pick.'}<br>Now the hard part.</h1>
+          <p>Your goal decides the whole month, the split, the lifts, the rep ranges and how week four plays out. Pick the one you actually want, not the one that sounds hardest.</p>
         </div>
 
         <div class="step">
-          <div class="step-h"><span class="num">2</span><h3>Choose your goal</h3><span class="hint">the whole month changes with this</span></div>
+          <div class="step-h"><span class="num">1</span><h3>Choose your goal</h3><span class="hint">the whole month changes with this</span></div>
           <div class="opts" id="goalOpts">
             ${GOALS.map(g => `<button class="opt" data-goal="${g.id}"><div class="t">${g.name}</div><div class="d">${g.blurb}</div></button>`).join('')}
           </div>
         </div>
 
         <div class="step">
-          <div class="step-h"><span class="num">3</span><h3>Where are you training</h3><span class="hint">swaps the machine work out</span></div>
+          <div class="step-h"><span class="num">2</span><h3>Where are you training</h3><span class="hint">swaps the machine work out</span></div>
           <div class="opts" id="eqOpts">
             <button class="opt" data-eq="gym"><div class="t">Full gym</div><div class="d">Barbells, machines, cables, the lot.</div></button>
             <button class="opt" data-eq="home"><div class="t">Home, dumbbells only</div><div class="d">Everything that needs a machine gets swapped for something you can do with a pair of dumbbells and a bar to hang from.</div></button>
@@ -84,14 +135,13 @@
         b.onclick = () => {
           state[key] = b.dataset[attr];
           app.querySelectorAll(sel + ' .opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-          if (key === 'sex') setAccent(b.dataset.sex === 'female' ? '#E0632F' : '#2B5BA8');
           $('#build').disabled = !(state.sex && state.goal);
         };
       });
     };
-    pick('#sexOpts', 'sex', 'sex');
     pick('#goalOpts', 'goal', 'goal');
     pick('#eqOpts', 'eq', 'equipment');
+    $('#changeSex').onclick = () => { state.sex = null; save(); renderChoose(); };
     $('#build').disabled = !(state.sex && state.goal);
     $('#build').onclick = () => {
       state.started = state.started || new Date().toISOString().slice(0, 10);
@@ -128,7 +178,7 @@
     $('#resetBtn').onclick = () => {
       if (!confirm('Start over? Your ticked days and logged weights will be cleared.')) return;
       state = { sex: null, goal: null, equipment: 'gym', done: {}, logs: {}, started: null };
-      save(); renderSetup();
+      save(); renderChoose();
     };
   }
 
@@ -313,5 +363,7 @@
 
   /* ---------------- boot ---------------- */
   try { const t = localStorage.getItem('fit28.theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-  if (state.sex && state.goal) { renderShell(); renderPlan(); } else { renderSetup(); }
+  if (state.sex && state.goal) { renderShell(); renderPlan(); }
+  else if (state.sex) { renderSetup(); }
+  else { renderChoose(); }
 })();

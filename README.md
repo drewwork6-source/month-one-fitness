@@ -6,6 +6,7 @@ An interactive four week training plan that runs entirely in the browser. Pick a
 
 ## What it does
 
+- **Character select.** It opens on two choices, Man and Woman. Hover over one and the whole screen fills with that track's roster, 28 heroes or 28 animals, each in its own colour, while the other side falls away.
 - **Two tracks.** The women's track gives each of the 28 days a cute animal and a colour. The men's track gives each day a Marvel character and a colour. The theme colour takes over the whole interface while you are on that day.
 - **Five goals.** Tone and define, build muscle, crazy six pack, pure strength, lean athlete. Each one is a genuinely different split, not the same week with a different title.
 - **Different programming per track.** The women's programmes carry more glute, hamstring and upper back volume. The men's carry more chest, back, shoulder and arm volume. That split is about what people on each track usually ask for, nothing more, and either programme works for anybody.
@@ -16,19 +17,21 @@ An interactive four week training plan that runs entirely in the browser. Pick a
 
 ## How the figures work
 
-There is no image library here. `js/figure.js` holds a small parametric human: a root at the pelvis, a torso, and limbs described as angles. `solve()` walks the chain and turns angles into points, the renderer draws those points as rounded strokes, and the animation interpolates between a start pose and an end pose with an ease.
+There are no images in this repo. `js/figure.js` holds a parametric human, and a pose says only where the hips, the hands and the feet are. Two bone inverse kinematics then solves the knees and the elbows, which means the bar path, the foot placement and the contact with the bench come out right by construction instead of by eye.
 
-So an exercise is just two poses:
+So an exercise is a start pose and an end pose:
 
 ```js
 squat: {
   name: 'Back Squat', prop: 'barbell', scene: 'floor',
-  a: P('stand', { armL: 215, foreL: 20 }),
-  b: P('stand', { root: [84, 136], torso: 30, thighL: 106, shinL: 200 })
+  a: Z({ hip: [100, 112], torso: 5,  handL: [96, 72],  ankleL: [100, 170] }),
+  b: Z({ hip: [86, 140],  torso: 34, handL: [100, 104], ankleL: [100, 170] })
 }
 ```
 
-Add an entry to `js/exercises.js` and it renders, animates and appears in the library with no other work.
+The feet stay planted at y=170 in both poses, so the legs fold correctly on the way down with no guesswork. Add an entry to `js/exercises.js` and it renders, animates, picks up its equipment and appears in the library.
+
+Poses can be written from the side or, with `view: 'front'`, head on, which is the only honest way to draw a lateral raise or a cable fly.
 
 ## Files
 
