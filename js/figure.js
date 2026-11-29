@@ -108,30 +108,36 @@ function scenery(kind) {
       put(el('path', { d: 'M50 164 L128 100 L136 110 L58 172 Z', class: 'gear' }));
       rect(118, 108, 7, 64); ground(); break;
     case 'seat': rect(70, 132, 62, 9); rect(96, 141, 9, 31); ground(); break;
-    case 'seatBack': rect(70, 132, 62, 9); rect(96, 141, 9, 31); rect(132, 92, 9, 44); ground(); break;
+    case 'bike':
+      rect(76, 128, 40, 8); rect(92, 136, 8, 28); rect(148, 92, 7, 54); rect(140, 90, 26, 6);
+      put(el('circle', { cx: 138, cy: 152, r: 15, class: 'gear-line-s' }));
+      put(el('circle', { cx: 138, cy: 152, r: 3.5, class: 'plate' })); ground(); break;
+    case 'seatBack': rect(62, 132, 68, 9); rect(92, 141, 9, 31); rect(56, 90, 9, 46); ground(); break;
+    case 'rowRail': rect(52, 150, 118, 6); rect(150, 126, 11, 28); ground(); break;
     case 'bar':
       put(el('line', { x1: 34, y1: 22, x2: 166, y2: 22, class: 'gear-line', 'stroke-width': 5, 'stroke-linecap': 'round' }));
       rect(38, 6, 5, 16); rect(157, 6, 5, 16); break;
     case 'towerOver':
       rect(150, 14, 12, 158); rect(94, 14, 62, 8);
+      rect(74, 130, 56, 9); rect(98, 139, 9, 33);
       put(el('circle', { cx: 98, cy: 22, r: 5.5, class: 'gear-line-s' })); ground(); break;
     case 'towerHigh':
       rect(164, 16, 12, 156);
       put(el('circle', { cx: 170, cy: 26, r: 5.5, class: 'gear-line-s' })); ground(); break;
     case 'towerLow':
-      rect(164, 86, 12, 86);
+      rect(164, 86, 12, 86); rect(34, 144, 92, 8); rect(136, 132, 11, 34);
       put(el('circle', { cx: 170, cy: 148, r: 5.5, class: 'gear-line-s' })); ground(); break;
     case 'towerPair':
       rect(10, 30, 11, 142); rect(179, 30, 11, 142);
       put(el('circle', { cx: 15.5, cy: 62, r: 5, class: 'gear-line-s' }));
       put(el('circle', { cx: 184.5, cy: 62, r: 5, class: 'gear-line-s' })); ground(); break;
     case 'legSled':
-      rect(18, 116, 9, 56); rect(26, 140, 58, 9);
-      put(el('path', { d: 'M140 88 L164 100 L146 136 L122 124 Z', class: 'gear' })); ground(); break;
+      rect(16, 108, 10, 64); rect(24, 138, 56, 9);
+      put(el('path', { d: 'M112 82 L148 95 L132 133 L96 120 Z', class: 'gear' })); ground(); break;
     case 'dipBars':
-      rect(72, 130, 7, 42); rect(126, 130, 7, 42);
-      put(el('ellipse', { cx: 75.5, cy: 130, rx: 9, ry: 4, class: 'plate-far' }));
-      put(el('ellipse', { cx: 129.5, cy: 130, rx: 9, ry: 4, class: 'plate-far' })); ground(); break;
+      rect(26, 99, 10, 73); rect(30, 92, 116, 6, 'gear', 3);
+      rect(22, 88, 10, 70, 'gear'); rect(26, 86, 108, 5, 'gear', 2);
+      put(el('ellipse', { cx: 140, cy: 95, rx: 7, ry: 3.5, class: 'plate' })); ground(); break;
     case 'hyper':
       rect(92, 124, 40, 10); rect(108, 134, 8, 38); rect(144, 148, 14, 24); ground(); break;
     default: break;

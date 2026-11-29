@@ -57,10 +57,10 @@ const EXERCISES = {
     cues: ['Shoulder blades on the bench edge, chin tucked', 'Shins vertical at the top',
            'Squeeze hard for a full second up there', 'Ribs down, do not finish with the lower back'],
     alt: 'Single leg glute bridge with your back on the couch',
-    a: Z({ hip: [112, 152], torso: 55, head: 72, handL: [112, 146], handR: [109, 147], armBend: -1,
-           ankleL: [140, 170], legBend: -1, toeL: 94 }),
-    b: Z({ hip: [110, 132], torso: 85, head: 96, handL: [110, 126], handR: [107, 127], armBend: -1,
-           ankleL: [140, 170], legBend: -1, toeL: 94 })
+    a: Z({ hip: [124, 150], torso: 52, head: 74, handL: [124, 144], handR: [121, 145], armBend: -1,
+           ankleL: [92, 170], ankleR: [88, 170], legBend: 1, toeL: 268, toeR: 268 }),
+    b: Z({ hip: [118, 131], torso: 86, head: 102, handL: [118, 125], handR: [115, 126], armBend: -1,
+           ankleL: [92, 170], ankleR: [88, 170], legBend: 1, toeL: 268, toeR: 268 })
   },
   lunge: {
     name: 'Walking Lunge', group: 'legs', prop: 'dumbbell', scene: 'floor', tempo: 3000,
@@ -78,10 +78,10 @@ const EXERCISES = {
     cues: ['Rear foot on the bench, laces down', 'Front foot far enough forward that the knee feels fine',
            'Small forward lean puts more of it in the glute', 'Slow on the way down, this one is not a race'],
     alt: 'Rear foot on a chair, one dumbbell in each hand',
-    a: Z({ hip: [96, 116], torso: 10, handL: [99, 124], handR: [96, 125],
-           ankleL: [102, 170], ankleR: [44, 132], toeL: 92, toeR: 196 }),
-    b: Z({ hip: [94, 142], torso: 18, head: 8, handL: [97, 150], handR: [94, 151],
-           ankleL: [102, 170], ankleR: [44, 132], toeL: 92, toeR: 196 })
+    a: Z({ hip: [126, 114], torso: 10, handL: [129, 122], handR: [126, 123],
+           ankleL: [132, 170], ankleR: [72, 132], toeL: 92, toeR: 206 }),
+    b: Z({ hip: [124, 140], torso: 17, head: 8, handL: [127, 148], handR: [124, 149],
+           ankleL: [132, 170], ankleR: [72, 132], toeL: 92, toeR: 206 })
   },
   stepup: {
     name: 'Dumbbell Step Up', group: 'legs', prop: 'dumbbell', scene: 'benchLow', tempo: 2800,
@@ -89,10 +89,10 @@ const EXERCISES = {
     cues: ['Knee height box or bench', 'Put all the weight through the top foot',
            'No push off the bottom foot', 'Lower under control, do not drop off it'],
     alt: 'Your stairs will do the job',
-    a: Z({ hip: [92, 120], torso: 10, handL: [95, 128], handR: [92, 129],
-           ankleL: [122, 136], ankleR: [84, 170] }),
-    b: Z({ hip: [120, 98], torso: 5, handL: [123, 106], handR: [120, 107],
-           ankleL: [124, 136], ankleR: [104, 152], toeR: 110 })
+    a: Z({ hip: [76, 110], torso: 20, head: 10, handL: [82, 118], handR: [79, 119],
+           ankleL: [114, 136], ankleR: [66, 170] }),
+    b: Z({ hip: [120, 86], torso: 5, handL: [123, 94], handR: [120, 95],
+           ankleL: [124, 136], ankleR: [106, 128], toeR: 120 })
   },
   legpress: {
     name: 'Leg Press', group: 'legs', prop: null, scene: 'legSled', tempo: 2800,
@@ -100,10 +100,10 @@ const EXERCISES = {
     cues: ['Feet mid platform, about shoulder width', 'Lower until the hips want to curl, then stop',
            'Never slam the knees into lockout', 'Press through the whole foot'],
     alt: 'Heavy goblet squat',
-    a: Z({ hip: [76, 136], torso: 264, head: 262, handL: [60, 150], handR: [57, 151], armBend: -1,
-           ankleL: [124, 122], ankleR: [120, 126], legBend: 1, toeL: 10, toeR: 10 }),
-    b: Z({ hip: [76, 136], torso: 264, head: 262, handL: [60, 150], handR: [57, 151], armBend: -1,
-           ankleL: [140, 110], ankleR: [136, 114], legBend: 1, toeL: 10, toeR: 10 })
+    a: Z({ hip: [62, 132], torso: 288, head: 292, handL: [46, 144], handR: [43, 145], armBend: -1,
+           ankleL: [102, 114], ankleR: [98, 118], legBend: 1, toeL: 20, toeR: 20 }),
+    b: Z({ hip: [62, 132], torso: 288, head: 292, handL: [46, 144], handR: [43, 145], armBend: -1,
+           ankleL: [116, 104], ankleR: [112, 108], legBend: 1, toeL: 20, toeR: 20 })
   },
   legcurl: {
     name: 'Lying Leg Curl', group: 'legs', prop: null, scene: 'bench', tempo: 2600,
@@ -122,10 +122,10 @@ const EXERCISES = {
     cues: ['Sit tall and hold the handles', 'Straighten all the way, pause one count',
            'Lower slower than you lifted', 'Light enough that the knees stay quiet'],
     alt: 'Sissy squat holding a doorframe',
-    a: Z({ hip: [100, 128], torso: 2, handL: [88, 140], handR: [85, 141], armBend: -1,
-           ankleL: [106, 170], ankleR: [102, 170], toeL: 60, toeR: 60 }),
-    b: Z({ hip: [100, 128], torso: 2, handL: [88, 140], handR: [85, 141], armBend: -1,
-           ankleL: [152, 134], ankleR: [148, 137], toeL: 70, toeR: 70 })
+    a: Z({ hip: [78, 128], torso: 4, handL: [70, 138], handR: [67, 139], armBend: -1,
+           ankleL: [86, 168], ankleR: [82, 168], toeL: 60, toeR: 60 }),
+    b: Z({ hip: [78, 128], torso: 4, handL: [70, 138], handR: [67, 139], armBend: -1,
+           ankleL: [134, 132], ankleR: [130, 135], toeL: 70, toeR: 70 })
   },
   calf: {
     name: 'Standing Calf Raise', group: 'legs', prop: 'dumbbell', scene: 'floor', tempo: 2200,
@@ -151,10 +151,10 @@ const EXERCISES = {
     cues: ['Round down slowly, one segment at a time', 'Come up to a straight line and stop there',
            'No hyperextending at the top', 'Hands on the chest first, weight later'],
     alt: 'Floor supermans, three seconds a rep',
-    a: Z({ hip: [114, 128], torso: 148, head: 150, handL: [100, 158], handR: [97, 159], armBend: -1,
-           ankleL: [150, 158], ankleR: [146, 160], legBend: 1, toeL: 250, toeR: 250 }),
-    b: Z({ hip: [114, 128], torso: 96, head: 92, handL: [86, 124], handR: [83, 125], armBend: -1,
-           ankleL: [150, 158], ankleR: [146, 160], legBend: 1, toeL: 250, toeR: 250 })
+    a: Z({ hip: [112, 124], torso: 212, head: 206, handL: [100, 152], handR: [97, 153], armBend: 1,
+           ankleL: [150, 156], ankleR: [146, 158], legBend: -1, toeL: 110, toeR: 110 }),
+    b: Z({ hip: [112, 124], torso: 283, head: 277, handL: [88, 122], handR: [85, 123], armBend: 1,
+           ankleL: [150, 156], ankleR: [146, 158], legBend: -1, toeL: 110, toeR: 110 })
   },
 
   /* ---------------- PUSH ---------------- */
@@ -212,15 +212,15 @@ const EXERCISES = {
     b: Z({ hip: [100, 112], torso: 0, handL: [102, 36], handR: [99, 37], armBend: -1, ankleL: [100, 170] })
   },
   dbshoulder: {
-    name: 'Seated Dumbbell Press', group: 'push', prop: 'dumbbell', scene: 'seatBack', tempo: 3000,
+    name: 'Dumbbell Shoulder Press', group: 'push', prop: 'dumbbell', scene: 'floor', tempo: 3000,
     muscles: 'Shoulders, triceps',
-    cues: ['Back flat on the pad', 'Start at ear height with the elbows slightly forward',
+    cues: ['Ribs down, glutes tight, do not lean back', 'Start at ear height with the elbows slightly forward',
            'Press up and very slightly in', 'Stop just short of lockout to keep the tension'],
     alt: 'Standing press with two water jugs',
-    a: Z({ view: 'front', hip: [100, 128], torso: 2, handL: [76, 92], handR: [124, 92], armBend: -1,
-           ankleL: [86, 170], ankleR: [114, 170], toeL: 120, toeR: 60 }),
-    b: Z({ view: 'front', hip: [100, 128], torso: 2, handL: [88, 52], handR: [112, 52], armBend: -1,
-           ankleL: [86, 170], ankleR: [114, 170], toeL: 120, toeR: 60 })
+    a: Z({ view: 'front', hip: [100, 112], torso: 0, handL: [76, 78], handR: [124, 78], armBend: -1,
+           ankleL: [90, 170], ankleR: [110, 170], toeL: 115, toeR: 65 }),
+    b: Z({ view: 'front', hip: [100, 112], torso: 0, handL: [88, 38], handR: [112, 38], armBend: -1,
+           ankleL: [90, 170], ankleR: [110, 170], toeL: 115, toeR: 65 })
   },
   lateral: {
     name: 'Lateral Raise', group: 'push', prop: 'dumbbell', scene: 'floor', tempo: 2600,
@@ -239,10 +239,10 @@ const EXERCISES = {
     cues: ['Lean forward for chest, stay upright for triceps', 'Lower until the upper arm is parallel',
            'Shoulders stay down, away from the ears', 'Add weight once twelve is easy'],
     alt: 'Bench dips with your feet on the floor',
-    a: Z({ hip: [100, 116], torso: 8, handL: [108, 130], handR: [104, 131], armBend: 1,
-           ankleL: [78, 150], ankleR: [74, 152], legBend: 1, toeL: 200, toeR: 200 }),
-    b: Z({ hip: [100, 138], torso: 18, head: 8, handL: [108, 130], handR: [104, 131], armBend: 1,
-           ankleL: [78, 166], ankleR: [74, 168], legBend: 1, toeL: 200, toeR: 200 })
+    a: Z({ hip: [120, 86], torso: 9, handL: [126, 95], handR: [118, 96], armBend: 1,
+           ankleL: [96, 132], ankleR: [92, 134], legBend: 1, toeL: 206, toeR: 206 }),
+    b: Z({ hip: [120, 108], torso: 17, head: 8, handL: [126, 95], handR: [118, 96], armBend: 1,
+           ankleL: [96, 154], ankleR: [92, 156], legBend: 1, toeL: 206, toeR: 206 })
   },
   pushdown: {
     name: 'Triceps Pushdown', group: 'push', prop: 'cableHigh', scene: 'towerHigh', tempo: 2400,
@@ -283,10 +283,10 @@ const EXERCISES = {
     cues: ['Chest up, a small lean back, then hold that angle', 'Pull the bar to the collarbone',
            'Think about driving the elbows into your back pockets', 'Control it all the way back up'],
     alt: 'Band pulldown anchored over a door',
-    a: Z({ hip: [100, 128], torso: 352, head: 356, handL: [99, 52], handR: [96, 53], armBend: 1,
-           ankleL: [106, 170], ankleR: [102, 170] }),
-    b: Z({ hip: [100, 128], torso: 346, head: 352, handL: [104, 90], handR: [101, 91], armBend: 1,
-           ankleL: [106, 170], ankleR: [102, 170] })
+    a: Z({ hip: [100, 124], torso: 352, head: 358, handL: [98, 50], handR: [95, 51], armBend: 1,
+           ankleL: [112, 168], ankleR: [108, 168], toeL: 70, toeR: 70 }),
+    b: Z({ hip: [100, 124], torso: 344, head: 352, handL: [104, 94], handR: [101, 95], armBend: 1,
+           ankleL: [112, 168], ankleR: [108, 168], toeL: 70, toeR: 70 })
   },
   row: {
     name: 'Barbell Row', group: 'pull', prop: 'barbell', scene: 'floor', tempo: 2800,
@@ -314,10 +314,10 @@ const EXERCISES = {
     cues: ['Sit tall, never round forward to reach it', 'Pull to the bottom of the ribs',
            'Pause with the blades squeezed together', 'Let the arms straighten fully each rep'],
     alt: 'Band row anchored around a table leg',
-    a: Z({ hip: [100, 140], torso: 18, head: 10, handL: [138, 122], handR: [135, 123], armBend: 1,
-           ankleL: [152, 158], ankleR: [148, 160], legBend: 1, toeL: 50, toeR: 50 }),
-    b: Z({ hip: [100, 140], torso: 354, head: 358, handL: [110, 118], handR: [107, 119], armBend: 1,
-           ankleL: [152, 158], ankleR: [148, 160], legBend: 1, toeL: 50, toeR: 50 })
+    a: Z({ hip: [86, 138], torso: 22, head: 12, handL: [130, 124], handR: [127, 125], armBend: 1,
+           ankleL: [142, 140], ankleR: [138, 143], legBend: -1, toeL: 40, toeR: 40 }),
+    b: Z({ hip: [86, 138], torso: 352, head: 356, handL: [104, 112], handR: [101, 113], armBend: 1,
+           ankleL: [142, 140], ankleR: [138, 143], legBend: -1, toeL: 40, toeR: 40 })
   },
   facepull: {
     name: 'Face Pull', group: 'pull', prop: 'cableHigh', scene: 'towerHigh', tempo: 2600,
@@ -476,15 +476,15 @@ const EXERCISES = {
            ankleL: [80, 164], ankleR: [120, 168], toeL: 120, toeR: 86 })
   },
   intervals: {
-    name: 'Bike Intervals', group: 'cardio', prop: null, scene: 'seat', tempo: 900,
+    name: 'Bike Intervals', group: 'cardio', prop: null, scene: 'bike', tempo: 900,
     muscles: 'Anaerobic capacity, quads',
     cues: ['Thirty seconds hard, ninety seconds easy', 'Eight to ten rounds is plenty',
            'Hard means you cannot speak', 'Easy means you genuinely recover'],
     alt: 'Hill sprints, or a rower',
-    a: Z({ hip: [100, 128], torso: 24, head: 14, handL: [140, 118], handR: [137, 120], armBend: -1,
-           ankleL: [132, 140], ankleR: [112, 164], legBend: -1, toeL: 80, toeR: 80 }),
-    b: Z({ hip: [100, 128], torso: 24, head: 14, handL: [140, 118], handR: [137, 120], armBend: -1,
-           ankleL: [112, 164], ankleR: [132, 140], legBend: -1, toeL: 80, toeR: 80 })
+    a: Z({ hip: [96, 122], torso: 22, head: 12, handL: [148, 104], handR: [145, 106], armBend: -1,
+           ankleL: [138, 138], ankleR: [138, 166], legBend: -1, toeL: 70, toeR: 70 }),
+    b: Z({ hip: [96, 122], torso: 22, head: 12, handL: [148, 104], handR: [145, 106], armBend: -1,
+           ankleL: [138, 166], ankleR: [138, 138], legBend: -1, toeL: 70, toeR: 70 })
   },
   jumprope: {
     name: 'Jump Rope', group: 'cardio', prop: null, scene: 'floor', tempo: 650,
@@ -498,15 +498,15 @@ const EXERCISES = {
            ankleL: [94, 150], ankleR: [106, 150], toeL: 150, toeR: 30 })
   },
   rower: {
-    name: 'Rowing Machine', group: 'cardio', prop: null, scene: 'floor', tempo: 1700,
+    name: 'Rowing Machine', group: 'cardio', prop: null, scene: 'rowRail', tempo: 1700,
     muscles: 'Full body conditioning',
     cues: ['Legs, then back, then arms', 'Arms, then back, then legs on the way in',
            'The legs do the work, the arms finish it', 'Low stroke rate, high power'],
     alt: 'Ski erg, bike, or a brisk incline walk',
-    a: Z({ hip: [92, 146], torso: 24, head: 14, handL: [140, 142], handR: [137, 143], armBend: 1,
-           ankleL: [150, 150], ankleR: [146, 153], legBend: -1, toeL: 40, toeR: 40 }),
-    b: Z({ hip: [92, 146], torso: 340, head: 348, handL: [104, 132], handR: [101, 133], armBend: 1,
-           ankleL: [168, 158], ankleR: [164, 161], legBend: -1, toeL: 50, toeR: 50 })
+    a: Z({ hip: [116, 142], torso: 22, head: 12, handL: [156, 124], handR: [153, 125], armBend: 1,
+           ankleL: [152, 136], ankleR: [148, 139], legBend: -1, toeL: 30, toeR: 30 }),
+    b: Z({ hip: [76, 142], torso: 344, head: 350, handL: [88, 116], handR: [85, 117], armBend: 1,
+           ankleL: [152, 136], ankleR: [148, 139], legBend: -1, toeL: 30, toeR: 30 })
   }
 };
 
